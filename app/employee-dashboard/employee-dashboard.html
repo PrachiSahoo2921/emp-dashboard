@@ -1,0 +1,45 @@
+<div class="container">
+
+  <h1>Employee Dashboard</h1>
+
+  <div class="cards">
+
+    <div class="card">
+      <h3>Total Employees</h3>
+      <p>{{ totalEmployees }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Active Employees</h3>
+      <p>{{ activeEmployees }}</p>
+    </div>
+
+    <div class="card">
+      <h3>Departments</h3>
+      <p>{{ departments }}</p>
+    </div>
+
+  </div>
+
+  <input
+    type="text"
+    placeholder="Search Employee"
+    [(ngModel)]="searchText">
+
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Department</th>
+      <th>Salary</th>
+    </tr>
+
+    <tr *ngFor="let emp of employees">
+      <ng-container *ngIf="emp.name.toLowerCase().includes(searchText.toLowerCase())">
+        <td>{{ emp.name }}</td>
+        <td>{{ emp.department }}</td>
+        <td>{{ emp.salary }}</td>
+      </ng-container>
+    </tr>
+  </table>
+
+</div>
